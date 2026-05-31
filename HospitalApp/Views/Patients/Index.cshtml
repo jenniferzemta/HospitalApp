@@ -1,0 +1,102 @@
+﻿@model IEnumerable<HospitalApp.Models.Patient>
+@{
+    ViewData["Title"] = "Espace Patient";
+}
+
+<div class="patient-page">
+    <div class="patient-page-header">
+        <h2 class="patient-page-title">👥 Liste des <span>Patients</span></h2>
+        <a asp-action="Create" class="btn-new-patient">＋ Nouveau Patient</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="patient-alert patient-alert-success">
+            ✅ @TempData["Success"]
+        </div>
+    }
+
+    <div class="patient-table-card">
+        <div class="patient-table-top">
+            <span style="font-weight:600; color:var(--text);">Tous les patients enregistrés</span>
+            <span class="patient-count-badge">@Model.Count() patients</span>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="patient-empty">
+                <div class="patient-empty-icon">🏥</div>
+                <div class="patient-empty-text">Aucun patient enregistré pour le moment.</div>
+                <a asp-action="Create" class="btn-new-patient">＋ Enregistrer le premier patient</a>
+            </div>
+        }
+        else
+        {
+            <div class="patient-table-wrap">
+                <table class="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date naissance</th>
+                            <th>Téléphone</th>
+                            <th>Groupe sanguin</th>
+                            <th>Médecin</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model)
+                        {
+                            var initiales = $"{p.Nom?.FirstOrDefault()}{p.Prenom?.FirstOrDefault()}";
+                            <tr>
+                                <td>
+                                    <div class="pt-name-cell">
+                                        <div class="pt-avatar">@initiales.ToUpper()</div>
+                                        <div>
+                                            <div class="pt-name">@p.Nom @p.Prenom</div>
+                                            <div style="font-size:0.76rem; color:var(--text-3);">@p.Sexe</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>@p.DateNaissance.ToString("dd/MM/yyyy")</td>
+                                <td>@p.Telephone</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(p.GroupeSanguin))
+                                    {
+                                        <span class="pt-badge pt-badge-blood">@p.GroupeSanguin</span>
+                                    }
+                                    else
+                                    {
+
+                                        <span style="color:var(--text-3)">—</span>
+                                    }
+                                </td>
+                                <td style="color:var(--text-2); font-size:0.88rem;">
+                                    @(string.IsNullOrEmpty(p.MedecinTraitant) ? "—" : p.MedecinTraitant)
+                                </td>
+                                <td>
+                                    @if (p.Statut == "Actif")
+                                    {
+                                        <span class="pt-badge pt-badge-active">Actif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="pt-badge pt-badge-inactive">Inactif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="pt-actions">
+                                        <a asp-action="Details" asp-route-id="@p.Id" class="pt-btn pt-btn-view" title="Voir">👁</a>
+                                        <a asp-action="Edit" asp-route-id="@p.Id" class="pt-btn pt-btn-edit" title="Modifier">✏️</a>
+                                        <a asp-action="Delete" asp-route-id="@p.Id" class="pt-btn pt-btn-delete" title="Supprimer">🗑</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

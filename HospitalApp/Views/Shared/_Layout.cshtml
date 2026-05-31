@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hôpital Général de Douala</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a class="nav-logo" href="/">
+                <div class="nav-logo-icon">🏥</div>
+                <div>
+                    <div class="nav-logo-text">Hôpital Général de Douala</div>
+                    <div class="nav-logo-sub">Centre Médical de Référence</div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Accueil</a>
+                <a href="/Patients" class="nav-link">Espace Patient</a>
+                <a href="/Home/Medecin" class="nav-link">Espace Médecin</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+                <a href="/Patients" class="btn-nav-cta">+ Nouveau Patient</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 Hôpital Général de Douala — Tous droits réservés.</p>
+            <p>Application ASP.NET MVC</p>
+        </div>
+    </footer>
+
+    <script>
+            function toggleTheme() {
+                const html = document.documentElement;
+                const isDark = html.getAttribute('data-theme') === 'dark';
+                html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+                document.querySelector('.theme-btn').textContent = isDark ? '🌙' : '☀️';
+            }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

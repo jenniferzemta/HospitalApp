@@ -1,0 +1,114 @@
+﻿@model HospitalApp.Models.Patient
+@{
+    ViewData["Title"] = "Fiche Patient";
+}
+
+<div class="patient-page">
+    <div class="patient-page-header">
+        <h2 class="patient-page-title">🗂 Fiche <span>Patient</span></h2>
+        <a asp-action="Index" class="btn-patient-secondary">← Retour à la liste</a>
+    </div>
+
+    @{
+        var initiales = $"{Model.Nom?.FirstOrDefault()}{Model.Prenom?.FirstOrDefault()}";
+    }
+
+    <div class="patient-detail-header">
+        <div class="patient-detail-avatar">@initiales.ToUpper()</div>
+        <div>
+            <div class="patient-detail-name">@Model.Nom @Model.Prenom</div>
+            <div class="patient-detail-meta">
+                @Model.Sexe · Né(e) le @Model.DateNaissance.ToString("dd MMMM yyyy")
+                · Enregistré le @Model.DateEnregistrement.ToString("dd/MM/yyyy")
+            </div>
+            @if (Model.Statut == "Actif")
+            {
+                <span class="pt-badge pt-badge-active" style="margin-top:0.5rem; display:inline-block;">Actif</span>
+            }
+            else
+            {
+                <span class="pt-badge pt-badge-inactive" style="margin-top:0.5rem; display:inline-block;">Inactif</span>
+            }
+        </div>
+    </div>
+
+    <div class="detail-grid">
+
+        <div class="detail-card">
+            <div class="detail-card-title">👤 Identité</div>
+            <div class="detail-row">
+                <span class="detail-key">N° CNI</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.NumeroIdentite) ? "—" : Model.NumeroIdentite)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Téléphone</span>
+                <span class="detail-val">@Model.Telephone</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Email</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.Email) ? "—" : Model.Email)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Ville</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.Ville) ? "—" : Model.Ville)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Adresse</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.Adresse) ? "—" : Model.Adresse)</span>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-card-title">🩺 Données médicales</div>
+            <div class="detail-row">
+                <span class="detail-key">Groupe sanguin</span>
+                <span class="detail-val">
+                    @if (!string.IsNullOrEmpty(Model.GroupeSanguin))
+                    {
+                        <span class="pt-badge pt-badge-blood">@Model.GroupeSanguin</span>
+                    }
+                    else
+                    {
+
+                        <span>—</span>
+                    }
+                </span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Médecin traitant</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.MedecinTraitant) ? "—" : Model.MedecinTraitant)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Allergies</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.Allergies) ? "Aucune" : Model.Allergies)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Antécédents</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.Antecedents) ? "Aucun" : Model.Antecedents)</span>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-card-title">🚨 Contact d'urgence</div>
+            <div class="detail-row">
+                <span class="detail-key">Nom</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.ContactUrgenceNom) ? "—" : Model.ContactUrgenceNom)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Téléphone</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.ContactUrgenceTel) ? "—" : Model.ContactUrgenceTel)</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-key">Lien</span>
+                <span class="detail-val">@(string.IsNullOrEmpty(Model.ContactUrgenceLien) ? "—" : Model.ContactUrgenceLien)</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="display:flex; gap:0.8rem; margin-top:1.5rem;">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-patient-warning">✏️ Modifier ce patient</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn-patient-danger">🗑 Supprimer</a>
+        <a asp-action="Index" class="btn-patient-secondary">← Retour</a>
+    </div>
+</div>

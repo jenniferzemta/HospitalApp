@@ -1,0 +1,50 @@
+﻿@model HospitalApp.Models.Patient
+@{
+    ViewData["Title"] = "Supprimer le Patient";
+}
+
+<div class="patient-page">
+    <div style="max-width:540px; margin:0 auto;">
+
+        <div class="delete-card">
+            <div class="delete-card-header">
+                <div class="delete-card-icon">⚠️</div>
+                <div>
+                    <div class="delete-card-title">Confirmer la suppression</div>
+                </div>
+            </div>
+
+            <div class="delete-card-body">
+                <div class="delete-patient-name">@Model.Nom @Model.Prenom</div>
+                <div class="delete-warning">
+                    Vous êtes sur le point de supprimer définitivement le dossier de ce patient.
+                    Cette action est <strong>irréversible</strong> et toutes les données associées seront perdues.
+                </div>
+
+                <div style="margin-top:1.2rem; padding:1rem; background:var(--bg); border-radius:10px; border:1px solid var(--border); font-size:0.85rem;">
+                    <div style="display:flex; justify-content:space-between; padding:0.3rem 0; color:var(--text-2);">
+                        <span>Date de naissance</span>
+                        <span>@Model.DateNaissance.ToString("dd/MM/yyyy")</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:0.3rem 0; color:var(--text-2);">
+                        <span>Téléphone</span>
+                        <span>@Model.Telephone</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:0.3rem 0; color:var(--text-2);">
+                        <span>Enregistré le</span>
+                        <span>@Model.DateEnregistrement.ToString("dd/MM/yyyy")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="delete-card-footer">
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn-patient-secondary">← Annuler</a>
+                <form asp-action="Delete" style="margin:0;">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn-patient-danger">🗑 Oui, supprimer</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

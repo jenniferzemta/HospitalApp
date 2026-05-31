@@ -1,0 +1,171 @@
+﻿@model HospitalApp.Models.Patient
+@{
+    ViewData["Title"] = "Modifier le Patient";
+}
+
+<div class="patient-page">
+    <div class="patient-page-header">
+        <h2 class="patient-page-title">✏️ Modifier — <span>@Model.Nom @Model.Prenom</span></h2>
+        <a asp-action="Index" class="btn-patient-secondary">← Retour à la liste</a>
+    </div>
+
+    <form asp-action="Edit">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="DateEnregistrement" />
+
+        <div class="patient-form-card">
+
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon form-section-icon-blue">👤</div>
+                    <div>
+                        <div class="form-section-title">Informations personnelles</div>
+                        <div class="form-section-sub">Identité civile du patient</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label asp-for="Nom" class="form-label">Nom <span class="required">*</span></label>
+                        <input asp-for="Nom" class="form-control" />
+                        <span asp-validation-for="Nom" class="form-error"></span>
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="Prenom" class="form-label">Prénom <span class="required">*</span></label>
+                        <input asp-for="Prenom" class="form-control" />
+                        <span asp-validation-for="Prenom" class="form-error"></span>
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="DateNaissance" class="form-label">Date de naissance</label>
+                        <input asp-for="DateNaissance" class="form-control" type="date" />
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="Sexe" class="form-label">Sexe</label>
+                        <select asp-for="Sexe" class="form-control">
+                            <option value="">-- Choisir --</option>
+                            <option>Masculin</option>
+                            <option>Féminin</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="NumeroIdentite" class="form-label">N° CNI / Passeport</label>
+                        <input asp-for="NumeroIdentite" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon form-section-icon-blue">📞</div>
+                    <div>
+                        <div class="form-section-title">Coordonnées</div>
+                        <div class="form-section-sub">Téléphone, email, adresse</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label asp-for="Telephone" class="form-label">Téléphone <span class="required">*</span></label>
+                        <input asp-for="Telephone" class="form-control" />
+                        <span asp-validation-for="Telephone" class="form-error"></span>
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="Ville" class="form-label">Ville</label>
+                        <input asp-for="Ville" class="form-control" />
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="Adresse" class="form-label">Adresse complète</label>
+                        <input asp-for="Adresse" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon form-section-icon-red">🩺</div>
+                    <div>
+                        <div class="form-section-title">Informations médicales</div>
+                        <div class="form-section-sub">Données cliniques du patient</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label asp-for="GroupeSanguin" class="form-label">Groupe sanguin</label>
+                        <select asp-for="GroupeSanguin" class="form-control">
+                            <option value="">-- Choisir --</option>
+                            @foreach (var g in new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" })
+                            {
+                                <option>@g</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="MedecinTraitant" class="form-label">Médecin traitant</label>
+                        <input asp-for="MedecinTraitant" class="form-control" />
+                    </div>
+                    <div class="form-field form-row-full">
+                        <label asp-for="Allergies" class="form-label">Allergies connues</label>
+                        <textarea asp-for="Allergies" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="form-field form-row-full">
+                        <label asp-for="Antecedents" class="form-label">Antécédents médicaux</label>
+                        <textarea asp-for="Antecedents" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon form-section-icon-amber">🚨</div>
+                    <div>
+                        <div class="form-section-title">Contact d'urgence</div>
+                        <div class="form-section-sub">Personne à contacter en cas d'urgence</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label asp-for="ContactUrgenceNom" class="form-label">Nom du contact</label>
+                        <input asp-for="ContactUrgenceNom" class="form-control" />
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="ContactUrgenceTel" class="form-label">Téléphone d'urgence</label>
+                        <input asp-for="ContactUrgenceTel" class="form-control" />
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="ContactUrgenceLien" class="form-label">Lien de parenté</label>
+                        <select asp-for="ContactUrgenceLien" class="form-control">
+                            <option value="">-- Choisir --</option>
+                            <option>Père</option>
+                            <option>Mère</option>
+                            <option>Conjoint(e)</option>
+                            <option>Frère / Sœur</option>
+                            <option>Ami(e)</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label asp-for="Statut" class="form-label">Statut</label>
+                        <select asp-for="Statut" class="form-control">
+                            <option>Actif</option>
+                            <option>Inactif</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button type="submit" class="btn-patient-warning">💾 Sauvegarder les modifications</button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn-patient-secondary">Annuler</a>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

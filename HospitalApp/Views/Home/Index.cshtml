@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Accueil - Hôpital Général de Douala";
+}
+
+<div class="hero">
+    <div class="hero-content">
+        <div>
+            <h1 class="hero-title">Votre santé,<br>notre <span>priorité absolue</span></h1>
+            <p class="hero-desc">Hôpital Général de Douala, établissement de référence en Afrique centrale. Soins de qualité 24h/24, 7j/7.</p>
+            <div>
+                <a href="/Home/Patient" class="btn-primary">📋 Enregistrer un patient</a>
+                <a href="#services" class="btn-outline">Nos services ↓</a>
+            </div>
+            <div class="hero-stats">
+                <div><div class="hero-stat-num">30+</div><div>Spécialistes</div></div>
+                <div><div class="hero-stat-num">24/7</div><div>Urgences</div></div>
+                <div><div class="hero-stat-num">150+</div><div>Lits</div></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="service-card" style="background:rgba(255,255,255,.1); backdrop-filter:blur(10px)">
+                <div class="service-icon">📊</div>
+                <div>Consultations du mois : <strong>312</strong></div>
+                <div>Médecins actifs : 31/48</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="services">
+    <h2 class="section-title">Nos spécialités médicales</h2>
+    <div class="services-grid">
+        <div class="service-card"><div class="service-icon">❤️</div><h3>Cardiologie</h3><p>Soins cardiaques avancés</p></div>
+        <div class="service-card"><div class="service-icon">🧠</div><h3>Neurologie</h3><p>Pathologies nerveuses</p></div>
+        <div class="service-card"><div class="service-icon">👶</div><h3>Pédiatrie</h3><p>Soins enfants</p></div>
+        <div class="service-card"><div class="service-icon">🦴</div><h3>Orthopédie</h3><p>Traumatologie</p></div>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">Accès rapide</h2>
+    <div class="spaces-grid">
+        <div class="space-card" onclick="location.href='/Home/Patient'">
+            <div class="space-bg-patient"></div>
+            <div class="space-content"><div class="space-title">👤 Espace Patient</div><div>Enregistrez votre consultation</div><span class="space-btn">Accéder →</span></div>
+        </div>
+        <div class="space-card" onclick="location.href='/Home/Medecin'">
+            <div class="space-bg-medecin"></div>
+            <div class="space-content"><div class="space-title">🩺 Espace Médecin</div><div>Consultez tous les dossiers</div><span class="space-btn">Accéder →</span></div>
+        </div>
+    </div>
+</div>
